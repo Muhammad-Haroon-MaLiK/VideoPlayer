@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Media Player - YouTube & Local Files</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <div style="display: grid; gap: 20px; color: aliceblue; background-color: rgb(7, 7, 7); width: 100%;">
+        <nav class="navbar" style="padding: 10px; background-color: rgb(48, 48, 48);">
+        <div class="nav_logo">
+          <h1>Video Player</h1>
+        </div>
+        <div class="nav_links" style="display: flex; gap: 20px; ">
+          
+          <a href="#" style="text-decoration: none; color: bisque;">Home</a>
+          <a href="#" style="text-decoration: none; color: bisque;">Features</a>
+          <a href="#" style="text-decoration: none; color: bisque;">About</a>
+          <a href="#" style="text-decoration: none; color: bisque;">Contact</a>
+
+        </div>
+      </nav><br>
+    
+    <div class="player-card">
+        <div class="source-selector">
+            <div class="source-tabs">
+                <button class="source-tab active" data-source="youtube">YouTube</button>
+                <button class="source-tab" data-source="local">Local File</button>
+            </div>
+            
+            <div class="source-panel youtube-panel active">
+                <div class="youtube-input">
+                    <input type="text" id="youtubeUrl" placeholder="Enter YouTube URL or Video ID" value="dQw4w9WgXcQ">
+                    <button id="loadVideoBtn" class="btn-primary">Load Video</button>
+                </div>
+            </div>
+            
+            <div class="source-panel local-panel">
+                <div class="local-input">
+                    <input type="file" id="fileInput" accept="video/*,audio/*" multiple>
+                    <div class="file-info" id="fileInfo"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-wrapper">
+            <div id="player"></div>
+            <div id="localVideoContainer" class="local-video-container" style="display: none;">
+                <video id="localVideo" controls="false"></video>
+            </div>
+            <div class="overlay-play" id="overlayPlay">
+                <i class="fas fa-play"></i>
+            </div>
+        </div>
+
+        <div class="controls-bar">
+            <button id="playPauseBtn" class="btn">
+                <i class="fas fa-play"></i>
+            </button>
+            
+            <button id="muteBtn" class="btn">
+                <i class="fas fa-volume-up"></i>
+            </button>
+            
+            <div class="volume-container">
+                <input type="range" id="volumeSlider" min="0" max="100" value="100" class="slider volume" />
+            </div>
+
+            <select id="playbackSpeed" class="control-select">
+                <option value="0.25">0.25x</option>
+                <option value="0.5">0.5x</option>
+                <option value="0.75">0.75x</option>
+                <option value="1" selected>1x</option>
+                <option value="1.25">1.25x</option>
+                <option value="1.5">1.5x</option>
+                <option value="2">2x</option>
+            </select>
+
+            <span class="time">
+                <span id="currentTime">0:00</span> /
+                <span id="duration">0:00</span>
+            </span>
+
+            <div class="seek-container">
+                <input type="range" id="seekBar" min="0" max="100" value="0" class="slider seek" />
+            </div>
+
+            <button id="fullscreenBtn" class="fullscreen-btn">
+                <i class="fas fa-expand"></i>
+            </button>
+        </div>
+    </div><br><br>
+
+    <div style="display: grid; text-align: center; background-color:rgb(33, 33, 33); font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+        <br><div><h1>About&nbsp; Video Player</h1></div><br>
+    <p>"A robust multimedia framework designed to support 4K Ultra HD, HDR, <br> and a wide array of codecs (MP4, MKV, AVI, etc.). <br> Featuring customizable playback speeds, hardware acceleration, <br> and integrated subtitle support, this player ensures maximum <br> compatibility with minimal battery drain."</p>
+    <br></div><br><br>
+    
+    <div style="text-align: center;">
+        
+        <h2>🛠️ Core Playback Features</h2> <br><br>
+        <h2>Universal Format Support:</h2> <br> Seamlessly play everything from standard MP4 and MOV to enthusiast formats <br> like MKV, AVI, and FLV without needing external codecs.
+
+        <br><br><h2>4K & 8K Optimization:</h2> <br>Support for Ultra-High-Definition (UHD) video with Hardware Acceleration to <br> ensure smooth playback without taxing the CPU.
+
+        <br><br><h2>Variable Playback Speed:</h2>  <br>Options to speed up (up to 2.0x) for educational content or slow down (to 0.25x) <br> for detailed analysis.
+
+        <br><br><h2>HDR Support:</h2><br>Enhanced color depth and contrast for vivid, <br> life-like visuals on compatible displays
+        
+    </div><br><br>
+
+    <div style="display: flex; gap: 150px; text-align: center; background-color:rgb(33, 33, 33); width: 100%; padding: 12px;">
+        <h1>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Get Started</h1>
+        <p style="padding: 1%;">Everything you need to install and launch your player</p>
+        <button style="width: 10%;"><i class="bi bi-arrow-right-square-fill ]"></i></button>
+    </div><br>
+
+    <div>
+        <!-- Footer -->
+<footer class="text-center text-lg-start bg-dark text-white">
+  <section class="d-flex justify-content-center justify-content-lg-between p-4 border-bottom border-secondary">
+    <div class="me-5 d-none d-lg-block">
+      <span>Get connected with us on social networks:</span>
+    </div>
+
+    <div>
+      <a href="" class="me-4 text-white"><i class="fab fa-facebook-f"></i></a>
+      <a href="" class="me-4 text-white"><i class="fab fa-twitter"></i></a>
+      <a href="" class="me-4 text-white"><i class="fab fa-google"></i></a>
+      <a href="" class="me-4 text-white"><i class="fab fa-instagram"></i></a>
+      <a href="" class="me-4 text-white"><i class="fab fa-linkedin"></i></a>
+      <a href="" class="me-4 text-white"><i class="fab fa-github"></i></a>
+    </div>
+  </section>
+
+  <section class="">
+    <div class="container text-center text-md-start mt-5">
+      <div class="row mt-3">
+        <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
+          <h6 class="text-uppercase fw-bold mb-4">
+            <i class="fas fa-gem me-3 text-secondary"></i>Video Player Co.
+          </h6>
+          <p>Providing the best 4K playback experience for local and web-based media.</p>
+        </div>
+
+        <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4">
+          <h6 class="text-uppercase fw-bold mb-4">Products</h6>
+          <p><a href="#!" class="text-white">Web Player</a></p>
+          <p><a href="#!" class="text-white">Desktop App</a></p>
+          <p><a href="#!" class="text-white">Mobile SDK</a></p>
+        </div>
+
+        <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
+          <h6 class="text-uppercase fw-bold mb-4">Contact</h6>
+          <p><i class="fas fa-home me-3 text-secondary"></i> Pakistan</p>
+          <p><i class="fas fa-envelope me-3 text-secondary"></i> support@videoplayer.com</p>
+          <p><i class="fas fa-phone me-3 text-secondary"></i> + 92 334 567 88</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="text-center p-4" style="background-color: rgba(0, 0, 0, 0.2);">
+    © 2026 Copyright:
+    <a class="text-white fw-bold" href="#">VideoPlayer.com</a>
+  </div>
+</footer><!-- Footer -->
+    </div>
+
+    
+</div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="script.js"></script>
+</body>
+</html>
